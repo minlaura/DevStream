@@ -59,12 +59,7 @@ public class Perfil {
     }
 
     public int getQuantidadeAssistida() {
-        int totalMidias = 0;
-        for (Historico historico : listaDeHistorico) {
-            totalMidias = totalMidias + 1;
-        }
-        return totalMidias;
-
+        return listaDeHistorico.size();
     }
 
     public String getTituloUsuario() {
@@ -78,16 +73,20 @@ public class Perfil {
     }
 
 
-    public List<Historico> favoritarMidia(Historico historicoFav) {
-    if(this.ehCrianca && !historicoFav.isEhInfantil()) {
-        System.out.println("Restrição de Idade.");
-    } else {
+    public boolean favoritarMidia(Historico historicoFav) {
+        if (this.ehCrianca && !historicoFav.isEhInfantil()) {
+            System.out.println("Restrição de Idade.");
+            return false;
+        }
         favoritoslist.add(historicoFav);
         System.out.println("Adicionado aos favoritos.");
-
+        return true;
     }
+
+    public List<Historico> getFavoritos() {
         return favoritoslist;
     }
+
 
     public void gerarRelatorioAssinante() {
         System.out.println("Perfil: " + nomePerfil);
